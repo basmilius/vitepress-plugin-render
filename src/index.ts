@@ -110,6 +110,11 @@ const parseTag = (md: MarkdownIt) => {
     // :::render
     md.renderer.rules.container_render_open = (tokens: Token[], idx: number, options: Options, env: any, self: Renderer): string => {
         const token = tokens[idx];
+
+        // Markdown wraps the `render=` line in a paragraph, and a <p> cannot hold the block elements a component renders.
+        tokens[idx + 1].hidden = true;
+        tokens[idx + 3].hidden = true;
+
         const relativePath = convertToRelativePath(tokens[idx + 2].content.split('=')[1]);
         const componentPath = resolve(dirname(env.path), relativePath || '.');
 
